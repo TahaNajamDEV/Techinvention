@@ -1,4 +1,3 @@
-
 export interface ServiceItem {
   slug: string;
   title: string;
@@ -180,3 +179,4 @@ export const servicesData: ServiceItem[] = [
     insightIntro:
       "Even the best website cannot generate leads if Google cannot crawl or index it properly. We fix technical errors, boost PageSpeed scores, and optimize your site for AI search engines.",
     deliverables: [
+      "Google Search Console Indexing & Sitemap Fixes",
