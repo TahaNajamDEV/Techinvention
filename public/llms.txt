@@ -1,1 +1,11 @@
+# TechInvention
+> TechInvention (techinvention.net) is a global web development, AI automation, and technical SEO agency building high-speed digital products.
+
+## Core Services
+- [Custom Web Development](https://techinvention.net): Custom Next.js, React, and TypeScript web applications built for speed and Google ranking.
+- [WordPress & Elementor Pro](https://techinvention.net): Secure, fast, and clean WordPress websites built with genuine Elementor Pro.
+- [AI Agents & Automation](https://techinvention.net): Custom AI agents, chatbots, and n8n/Make workflow automation for 24/7 operations.
+- [Shopify & E-Commerce](https://techinvention.net): High-converting Shopify and WooCommerce online stores engineered for sales.
+- [UI/UX Figma Design](https://techinvention.net): Modern wireframes, design systems, and interactive prototypes in Figma.
+- [Technical SEO & Speed](https://techinvention.net): Core Web Vitals optimization, Schema markup, Google indexing, and AI search (GEO/AEO).
 
