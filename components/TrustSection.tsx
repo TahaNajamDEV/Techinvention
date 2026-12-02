@@ -30,16 +30,13 @@ const stats = [
   },
 ];
 
-// bars represent relative "growth after launch" for 4 sample client outcomes —
-// self-built, on-topic visual instead of an unrelated product screenshot
 const outcomes = [
   { label: "Load speed", before: 35, after: 92 },
   { label: "SEO score", before: 48, after: 96 },
   { label: "Conversion", before: 22, after: 68 },
-  { label: "Bounce rate", before: 30, after: 78 }, // shown inverted (lower is better) in copy
+  { label: "Bounce rate drop", before: 30, after: 78 },
 ];
 
-/** Parses "50+", "4.9/5", "24/7" into an animatable number + a fixed suffix. */
 function parseStatValue(raw: string) {
   const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
   if (!match) return { target: 0, decimals: 0, suffix: raw };
@@ -52,7 +49,10 @@ function AnimatedStatValue({ value }: { value: string }) {
   const { target, decimals, suffix } = parseStatValue(value);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const [display, setDisplay] = useState(decimals ? "0.0" : "0");
+  // Initial SSR/Googlebot value asli number rahegi (0 nahi)
+  const [display, setDisplay] = useState(
+    decimals ? target.toFixed(decimals) : Math.round(target).toString()
+  );
 
   useEffect(() => {
     if (!inView) return;
@@ -62,7 +62,7 @@ function AnimatedStatValue({ value }: { value: string }) {
     let frame: number;
     function tick(now: number) {
       const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
       const current = target * eased;
       setDisplay(decimals ? current.toFixed(decimals) : Math.round(current).toString());
       if (progress < 1) frame = requestAnimationFrame(tick);
@@ -97,13 +97,13 @@ function StatCard({
       tabIndex={0}
     >
       <div className="flex items-center gap-2.5">
-        <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white/30 text-[#03045e] transition-colors duration-300 group-hover:bg-[#0096c7] group-hover:text-white">
+        <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#03045e] shadow-sm transition-colors duration-300 group-hover:bg-[#0096c7] group-hover:text-white">
           <Icon size={18} strokeWidth={2} aria-hidden="true" />
         </span>
-        <p className="text-[#caf0f8]/70 text-sm">{stat.label}</p>
+        <p className="text-[#023e8a] font-medium text-sm">{stat.label}</p>
       </div>
 
-      <p className="mt-2 text-3xl font-bold text-white transition-colors group-hover:text-[#caf0f8]">
+      <p className="mt-2 text-3xl font-bold text-[#03045e] transition-colors group-hover:text-[#0096c7]">
         <AnimatedStatValue value={stat.value} />
       </p>
 
@@ -163,8 +163,8 @@ export default function TrustedByTeams() {
           </div>
 
           {/* self-built outcomes panel */}
-          <div className="bg-[#caf0f8] rounded-[14px] p-6">
-            <p className="text-xs uppercase tracking-wide text-[#023e8a] mb-5">
+          <div className="bg-white/70 rounded-[14px] p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#023e8a] mb-5">
               Typical client outcome, before → after launch
             </p>
             <div className="space-y-4">
