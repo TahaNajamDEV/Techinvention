@@ -6,8 +6,8 @@ import React from "react";
 
 type Service = {
   title: string;
-  icon: JSX.Element;
-  desc: JSX.Element;
+  icon: React.ReactNode;
+  desc: React.ReactNode;
   tags: string[];
   image: { src: string; alt: string };
 };
