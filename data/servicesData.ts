@@ -180,3 +180,22 @@ export const servicesData: ServiceItem[] = [
       "Even the best website cannot generate leads if Google cannot crawl or index it properly. We fix technical errors, boost PageSpeed scores, and optimize your site for AI search engines.",
     deliverables: [
       "Google Search Console Indexing & Sitemap Fixes",
+      "robots.txt, llms.txt & .htaccess Server Configuration",
+      "JSON-LD Organization & Service Schema Markup",
+      "Core Web Vitals (LCP, CLS, INP) Optimization",
+      "301 Redirect Mapping for Domain Migrations",
+    ],
+    blog: {
+      slug: "technical-seo-and-llms-txt-guide-for-ai-search",
+      title: "Technical SEO & llms.txt: How to Rank on Google and AI Search Engines",
+      date: "December 2, 2026",
+      readTime: "5 min read",
+      summary:
+        "Discover how clean sitemaps, structured data, and llms.txt help Google and AI assistants cite your brand.",
+      paragraphs: [
+        "Modern discovery happens across both traditional Google search and AI platforms like ChatGPT, Gemini, and Perplexity. Both rely on fast, structured, easily crawlable text.",
+        "Pairing clean XML sitemaps and JSON-LD schema with a dedicated llms.txt file gives search crawlers and AI models an authoritative summary of your services.",
+      ],
+    },
+  },
+];
